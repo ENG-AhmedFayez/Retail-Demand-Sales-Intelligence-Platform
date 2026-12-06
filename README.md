@@ -1,6 +1,6 @@
 # Retail Demand & Sales Intelligence Platform
 
-![Retail Demand & Sales Intelligence Platform — DEPI Project Roadmap](DEPI_Project_Roadmap_Infographic.png)
+![Retail Demand & Sales Intelligence Platform — DEPI Project Roadmap](images/DEPI_Project_Roadmap_Infographic.png)
 
 **Live Interactive App:** https://retail-demand-sales-intelligence-platform.streamlit.app/
 
@@ -90,6 +90,7 @@ Retail operations teams often hold years of historical point-of-sale records wit
 | `Retail_Sales_Intelligence_Presentation.pptx` | 10-slide PowerPoint presentation with speaker notes |
 | `presentation.html` | 10-slide interactive browser presentation |
 | `presentation_assets/` | High-DPI charts embedded in the presentation |
+| `images/` | Project roadmap infographic banner and MLflow experiment tracking screenshots |
 | `data/` | Source CSV files (`calendar.csv`, `sell_prices_top105.csv`, `weekly_sales_items_top105.csv`) |
 | `run_demo.bat` | One-click Windows launcher for the Streamlit app |
 | `requirements.txt` | Python dependencies for local execution and Streamlit Community Cloud |

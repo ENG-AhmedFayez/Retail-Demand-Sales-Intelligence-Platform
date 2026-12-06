@@ -12,7 +12,7 @@ from pptx.util import Inches
 
 BASE_DIR = Path(__file__).resolve().parent
 HTML_TMP = BASE_DIR / "_roadmap_infographic_tmp.html"
-PNG_OUT = BASE_DIR / "DEPI_Project_Roadmap_Infographic.png"
+PNG_OUT = BASE_DIR / "images" / "DEPI_Project_Roadmap_Infographic.png"
 PPTX_OUT = BASE_DIR / "DEPI_Project_Roadmap_Slide.pptx"
 CHROME_EXE = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
 
@@ -694,6 +694,7 @@ def build_html() -> str:
 
 
 def main() -> None:
+    PNG_OUT.parent.mkdir(parents=True, exist_ok=True)
     HTML_TMP.write_text(build_html(), encoding="utf-8")
     cmd = [
         str(CHROME_EXE),
