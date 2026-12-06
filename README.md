@@ -1,5 +1,7 @@
 # Retail Demand & Sales Intelligence Platform
 
+**Live Interactive App:** https://retail-demand-sales-intelligence-platform.streamlit.app/
+
 An end-to-end retail analytics, relational SQL engineering, and next-week demand forecasting platform built as the DEPI Data Science & Analytics graduation project.
 
 ---
