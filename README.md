@@ -1,14 +1,10 @@
 
-<p align="center">
-  <a href="https://github.com/ENG-AhmedFayez/Retail-Demand-Sales-Intelligence-Platform/blob/main/assets/project-overview.webp">
-    <img src="https://github.com/ENG-AhmedFayez/Retail-Demand-Sales-Intelligence-Platform/raw/main/assets/project-overview.webp" alt="Retail Demand & Sales Intelligence Platform - Project Infographic" width="100%">
-  </a>
-</p>
 
 
 
 
----
+
+
 
 # Retail Demand & Sales Intelligence Platform
 
