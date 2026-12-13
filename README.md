@@ -1,16 +1,14 @@
-
-
-
-
-
-
-
-
 # Retail Demand & Sales Intelligence Platform
 
 A retail analytics and demand-forecasting project built using the Walmart M5 dataset. The platform helps explore which products, categories, stores, regions, and periods generate sales, and estimates the number of units a product may sell in a specific store during the following week.
 
 **Live application:** https://retail-demand-sales-intelligence-platform.streamlit.app/
+
+**Digital Egypt Pioneers Initiative · AI & Data Science**
+
+[Team presentation (13 slides)](DEPI_Project_Roadmap_Slide.pptx) · [Report](report.docx) · [Full-resolution infographic](images/DEPI_Project_Roadmap_Infographic.png) · [Team contributions](#10-team-members-and-contributions)
+
+![From Walmart sales data to next-week demand forecasts and delivery](images/DEPI_Project_Roadmap_Infographic.png)
 
 ---
 
@@ -109,7 +107,20 @@ Historical sales features are aligned by calendar week rather than relying only 
 
 The models are compared with simple forecasting baselines, including using last week's sales, the same week from the previous year, and the average of the previous four weeks.
 
-The evaluation uses a chronological split: older observations for training and the most recent 52 weeks for testing. Gradient Boosting was selected based on its lowest RMSE in the reported experiment. Its improvement over the strongest simple baseline is useful but modest, so predictions should support, not replace, business judgment.
+Training uses 172,099 rows through April 25, 2015. The test set contains 57,709 rows over **55 weeks** from May 2, 2015 to May 14, 2016. Each prediction uses history available before its target week. These are repeated one-week forecasts.
+
+| Method | MAE | RMSE | R² |
+|---|---:|---:|---:|
+| Previous week | 13.69 | 26.43 | 0.880 |
+| Same week last year | 22.37 | 41.77 | 0.700 |
+| Four-week mean | 13.48 | 28.81 | 0.857 |
+| Linear regression | 12.97 | 24.37 | 0.898 |
+| Random forest | **12.12** | 23.50 | 0.905 |
+| Gradient boosting | 12.14 | **23.21** | **0.907** |
+
+We selected gradient boosting by RMSE. Against the previous-week rule, the lowest-RMSE baseline, it reduces MAE by 11.3% and RMSE by 12.2%. The four-week mean has the lowest baseline MAE. See [saved results](artifacts/model_metrics.json).
+
+The app displays up to 16 weeks of history and forecasts **one week** ahead. The latest observed week starts May 14, 2016. For the May 21 forecast, the 52-week lag comes from May 23, 2015. The four-week mean includes lag 4, which is not a separate model input.
 
 ## 6. Technologies and Libraries
 
@@ -123,95 +134,54 @@ The evaluation uses a chronological split: older observations for training and t
 | Matplotlib | Exploratory charts and visual analysis. |
 | Plotly | Interactive charts and dashboard visualizations. |
 | Jupyter Notebook | Running and documenting the analysis workflow. |
-| MLflow | Tracking model experiments and logged model artifacts in the MLflow notebook/workflow. |
+| Joblib | Save and load the fitted model bundle. |
+| SciPy | Numerical routines used by scikit-learn. |
+| MLflow | Optional local experiment tracking in the notebook. |
+| python-pptx, Pillow | Export slides and check image dimensions. |
+| Chrome or Chromium | Render the infographic at 2560 × 1440. |
 | Streamlit | Web application interface (used by the deployed application). |
 
-The notebooks also use Python standard-library modules such as `json` and `pathlib`.
+The notebook and scripts also use Python standard-library modules such as `json` and `pathlib`.
 
-## 7. Repository Structure
+## 7. Repository structure
 
-```text
-retail-sales-intelligence/
-├── data/
-│   ├── calendar.csv
-│   ├── sell_prices_top105.csv
-│   └── weekly_sales_items_top105.csv
-├── analysis.ipynb
-├── analysis_with_mlflow.ipynb
-├── NootBook.ipynb
-├── dashboard.html
-├── sales.db
-├── mlflow.db
-├── mlruns/
-├── report.docx
-├── M5-Retail-Demand-Presentation-351d5b16.pptx
-├── m5-study-ar-307d49f5.pdf
-├── requirements.txt
-└── README.md
-```
+| Path | Purpose |
+|---|---|
+| [app.py](app.py), [run_demo.bat](run_demo.bat) | Streamlit application and optional Windows launcher |
+| [data](data), [sales.db](sales.db) | Raw CSV files and ready-to-use SQLite database |
+| [NootBook.ipynb](NootBook.ipynb) | Data cleaning, SQL, exploration, forecasting and dashboard generation |
+| [train_model.py](train_model.py), [artifacts](artifacts) | Training, model bundle, forecast inputs and evaluation outputs |
+| [test_forecast.py](test_forecast.py) | Forecast, metric and application checks |
+| [dashboard.html](dashboard.html), [presentation.html](presentation.html) | Standalone dashboard and supplementary web presentation |
+| [images](images), [presentation_assets](presentation_assets) | Project infographic, experiment screenshots and charts |
+| [build_roadmap_infographic.py](build_roadmap_infographic.py), [build_presentation.py](build_presentation.py) | Generate the roadmap and supplementary presentation |
 
-`analysis.ipynb` contains the main documented workflow for data preparation, database creation, SQL analysis, EDA, regression comparison, and dashboard generation. The other notebooks contain related versions of the analysis and MLflow experiment workflow.
+## 8. Run locally
 
-## 8. Installation and Running the Project
-
-### Requirements
-
-- Python 3.9 or later is recommended.
-- pip
-- Jupyter Notebook
-
-### Step 1: Download or clone the repository
+Use Python 3.12–3.14 (tested locally with 3.14). The saved database and fitted model are included. Start in a terminal with Git installed.
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd retail-sales-intelligence
-```
-
-If you downloaded the project as a ZIP file, extract it and open a terminal in the project folder.
-
-### Step 2: Create and activate a virtual environment (recommended)
-
-```bash
+git clone https://github.com/ENG-AhmedFayez/Retail-Demand-Sales-Intelligence-Platform.git
+cd Retail-Demand-Sales-Intelligence-Platform
 python -m venv .venv
 ```
 
-Windows:
+Activate the environment in Windows Command Prompt with `.venv\Scripts\activate.bat`, in PowerShell with `.\.venv\Scripts\Activate.ps1`, or on macOS/Linux with `source .venv/bin/activate`.
 
 ```bash
-.venv\Scripts\activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-macOS / Linux:
+Open http://localhost:8501. Stop the server with Ctrl+C. To run the automated checks, use `python -m unittest -v test_forecast`. You can also open `dashboard.html` directly in your browser.
 
-```bash
-source .venv/bin/activate
-```
+### Reproduce the analysis in a working copy
 
-### Step 3: Install the required libraries
-
-```bash
-pip install -r requirements.txt
-```
-
-The notebooks use MLflow as well. If it is not listed in the supplied requirements file, install it with:
-
-```bash
-pip install mlflow
-```
-
-### Step 4: Run the analysis notebook
-
-```bash
-jupyter notebook
-```
-
-Open `analysis.ipynb`, then choose **Kernel → Restart & Run All**.
-
-The notebook reads the CSV files from the `data/` directory, performs the analysis, and rebuilds the SQLite database and generated dashboard outputs.
-
-### Step 5: Open the generated dashboard
-
-Open `dashboard.html` in a web browser. It is a standalone HTML dashboard and can be opened directly.
+1. From the repository root run `python -m pip install -r requirements-dev.txt`, then `jupyter notebook NootBook.ipynb`.
+2. Choose **Restart & Run All**. The notebook reads relative paths under `data/` and replaces `sales.db` and `dashboard.html`. To log experiments locally, install `mlflow` separately and set `TRACK_RUNS = True` in the tracking cell.
+3. Run `python train_model.py` to rebuild the files in `artifacts/`. Restart Streamlit after replacing the artifacts. Run the tests again.
+4. For the infographic run `python build_roadmap_infographic.py`. Set `CHROME_EXE` to your Chrome or Chromium executable if needed. The script writes the PNG in `images/` and a single-slide copy in `build/`.
+5. Run `python build_presentation.py` for the supplementary ten-slide deck in `build/`, the charts and `presentation.html`. The main 13-slide team presentation is maintained separately.
 
 ## 9. Using the Deployed Streamlit Application
 
@@ -227,8 +197,6 @@ The application provides four main areas:
 4. **Model evaluation:** Review model comparisons, evaluation metrics, category-level errors, and actual-versus-predicted results.
 
 The deployed application runs on Streamlit Community Cloud. It may take a short time to wake up after a period of inactivity.
-
-**Important:** The ZIP archive used to prepare this README contains the analysis notebooks and generated project artifacts, but it does not contain the Streamlit entry-point file (`app.py`). Therefore, the online application can be opened using the link above, while running that exact Streamlit app locally requires adding the app source file and its application-specific dependencies to the repository.
 
 ## 10. Team Members and Contributions
 
@@ -269,7 +237,7 @@ The following responsibilities are taken from the project's presentation.
 
 - Prepared retail sales dataset.
 - SQLite relational database (`sales.db`).
-- SQL queries and exploratory analysis notebooks.
+- SQL queries and exploratory analysis notebook.
 - Regression models and evaluation results.
 - Interactive HTML dashboard.
 - Deployed Streamlit application.
@@ -285,5 +253,5 @@ The following responsibilities are taken from the project's presentation.
 
 ---
 
-**Project:** Retail Demand & Sales Intelligence Platform  
+**Project:** Retail Demand & Sales Intelligence Platform
 **Application:** https://retail-demand-sales-intelligence-platform.streamlit.app/
