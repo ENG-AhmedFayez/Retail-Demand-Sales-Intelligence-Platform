@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="assets/project-overview.webp" alt="Retail Demand & Sales Intelligence Platform - Project Infographic" width="100%">
+</p>
+
+---
+
 # Retail Demand & Sales Intelligence Platform
 
 A retail analytics and demand-forecasting project built using the Walmart M5 dataset. The platform helps explore which products, categories, stores, regions, and periods generate sales, and estimates the number of units a product may sell in a specific store during the following week.
