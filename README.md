@@ -8,7 +8,7 @@ A retail analytics and demand-forecasting project built using the Walmart M5 dat
 
 [Team presentation (13 slides)](DEPI_Project_Roadmap_Slide.pptx) · [Report](report.docx) · [Full-resolution infographic](images/DEPI_Project_Infographic.png) · [Team contributions](#10-team-members-and-contributions)
 
-![Retail Demand & Sales Intelligence Platform](https://raw.githubusercontent.com/ENG-AhmedFayez/Retail-Demand-Sales-Intelligence-Platform/main/images/DEPI_Project_Roadmap_Infographic.png)
+![Retail Demand & Sales Intelligence Platform](https://raw.githubusercontent.com/ENG-AhmedFayez/Retail-Demand-Sales-Intelligence-Platform/main/images/DEPI_Project_Infographic.png)
 
 ---
 
