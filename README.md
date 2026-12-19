@@ -6,7 +6,7 @@ A retail analytics and demand-forecasting project built using the Walmart M5 dat
 
 **Digital Egypt Pioneers Initiative · AI & Data Science**
 
-[Team presentation (13 slides)](DEPI_Project_Roadmap_Slide.pptx) · [Report](report.docx) · [Full-resolution infographic](images/DEPI_Project_Roadmap_Infographic.png) · [Team contributions](#10-team-members-and-contributions)
+[Team presentation (13 slides)](DEPI_Project_Roadmap_Slide.pptx) · [Report](report.docx) · [Full-resolution infographic](images/DEPI_Project_Infographic.png) · [Team contributions](#10-team-members-and-contributions)
 
 ![From Walmart sales data to next-week demand forecasts and delivery](images/DEPI_Project_Roadmap_Infographic.png)
 
